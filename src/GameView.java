@@ -16,7 +16,7 @@ public class GameView {
     }
 
     //Metoder
-    private void forTheBox() {
+    public void forTheBox() {
 
 //boxen
         HBox theBox = new HBox();
