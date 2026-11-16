@@ -6,7 +6,7 @@ import javafx.stage.Stage;
 
 public class GameView {
 
-
+//??
     //fält
     private final Stage theStage;
 

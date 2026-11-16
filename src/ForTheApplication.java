@@ -10,4 +10,5 @@ public class ForTheApplication extends Application {
     GameLogic theGame = new GameLogic(theGameView);
     theGame.beginGame();
     }
+    //??
 }
