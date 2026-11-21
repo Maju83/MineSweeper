@@ -6,7 +6,7 @@ import javafx.stage.Stage;
 
 public class GameView {
 
-//??
+    //??
     //fält
     private final Stage theStage;
 
@@ -24,9 +24,9 @@ public class GameView {
         theBox.setAlignment(Pos.CENTER);
         theBox.setSpacing(10);
 
-    }
 
-    Scene theScene = new Scene(theBox, 800, 400);
-    theStage.setScene(theScene);
-    theStage.show();
+        Scene theScene = new Scene(theBox, 800, 400);
+        theStage.setScene(theScene);
+        theStage.show();
+    }
 }
