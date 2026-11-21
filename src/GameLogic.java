@@ -1,10 +1,10 @@
-package
+
 
 
 public class GameLogic {
 
 
-private GameView myGameView;
+private final GameView myGameView;
 
 
 public GameLogic(GameView myGameView){
