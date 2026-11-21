@@ -11,6 +11,8 @@ public class Square {
         this.mineButton = mineButton;
     }
 
+    public Square();
+
     public boolean isOpenButton() {
         return openButton;
     }
