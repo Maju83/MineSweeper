@@ -28,7 +28,7 @@ public class GameView {
         theBox.setAlignment(Pos.CENTER);
         theBox.setSpacing(10);
 
-
+//?
         // Gridpanen
 
         GridPane myGridPane = new GridPane();
