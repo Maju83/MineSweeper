@@ -2,11 +2,11 @@ import java.util.Random;
 
 public class Board {
 
-//?
+//??
     private Square [][] myGameBoard;
 
 
- private static final int MINES_IN_GAME = 8;
+ private static final int MINES_IN_GAME =8;
 
  public Board(){
      myGameBoard = new Square[10][10];
