@@ -2,11 +2,11 @@ import java.util.Random;
 
 public class Board {
 
-
+// hfhf
     private Square [][] myGameBoard;
 
 
- private static final int MINES_IN_GAME = 8;
+ private static final int MINES_IN_GAME =8;
 
  public Board(){
      myGameBoard = new Square[10][10];
@@ -21,20 +21,21 @@ public class Board {
  }
 
 
- private void placeAllMines(){
+ private void placeAllMines() {
      Random randomMinesPlace = new Random();
      int minePlace = 0;
 
-     for (int i = 0; minePlace<MINES_IN_GAME; i++){
+     for (int i = 0; minePlace < MINES_IN_GAME; i++) {
          int row = randomMinesPlace.nextInt(10);
          int column = randomMinesPlace.nextInt(10);
 
-         if(!myGameBoard[row][column].isMineButton()){
-         myGameBoard[row][column].setMineButton(true);
-         minePlace++;
+         if (!myGameBoard[row][column].isMineButton()) {
+             myGameBoard[row][column].setMineButton(true);
+             minePlace++;
+         }
+
+
      }
 
-
  }
-
 }
