@@ -10,7 +10,7 @@ public class Square {
         this.flagButton = flagButton;
         this.mineButton = mineButton;
     }
-//??
+//frgdr
     public Square(){}
 
     public boolean isOpenButton() {

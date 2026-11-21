@@ -2,7 +2,7 @@ import java.util.Random;
 
 public class Board {
 
-//??
+// hfhf
     private Square [][] myGameBoard;
 
 

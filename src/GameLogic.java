@@ -11,7 +11,6 @@ public GameLogic(GameView myGameView){
     this.myGameView = myGameView;
     }
 
-//??
     public void beginGame(){
     myGameView.forTheBox();
     }
