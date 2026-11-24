@@ -33,7 +33,7 @@ public class GameView {
         HBox theBox = new HBox();
         theBox.setStyle("-fx-background-image: url('/pictures/bakgrund1.jpg');" +
                 "-fx-background-size: cover;" +
-                "-fx-backgorund-position: center;");
+                "-fx-background-position: center;");
         theBox.setAlignment(Pos.CENTER);
         theBox.setSpacing(10);
 
@@ -41,8 +41,8 @@ public class GameView {
         // Gridpanen
 
         GridPane myGridPane = new GridPane();
-         myGridPane.setHgap(5);
-         myGridPane.setVgap(5);
+         myGridPane.setHgap(0);
+         myGridPane.setVgap(0);
          myGridPane.setAlignment(Pos.CENTER);
 
 
@@ -65,9 +65,17 @@ public class GameView {
                 mossPic.setFitHeight(80);
                 mossPic.setFitWidth(80);
 
-                gridButton.setPrefSize(80,80);
-                gridButton.setMaxSize(80,80);
-                gridButton.setMinSize(80,80);
+                gridButton.setPrefSize(88,88);
+                gridButton.setMaxSize(88,88);
+                gridButton.setMinSize(88,88);
+
+                gridButton.setStyle(
+                        "-fx-border-color: #154D27;" +
+                        "-fx-border-width: 2px;"+
+                        "-fx-border-style: solid;"
+
+
+                );
 
                 myGridPane.add(gridButton, gridColumn, gridRow);
 
