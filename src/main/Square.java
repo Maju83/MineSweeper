@@ -1,5 +1,7 @@
 package main;
 
+
+//En ruta på spelplanen
 public class Square {
 
 
@@ -12,7 +14,7 @@ public class Square {
         this.flagButton = flagButton;
         this.mineButton = mineButton;
     }
-//frgdr
+
     public Square(){}
 
     public boolean isOpenButton() {

@@ -4,7 +4,7 @@ import java.util.Random;
 
 public class Board {
 
-// hfhf
+// Själva spelplanen
     private Square [][] myGameBoard;
 
 
