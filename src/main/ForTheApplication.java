@@ -11,9 +11,12 @@ public class ForTheApplication extends Application {
     public void start(Stage theStage) {
     theStage.setTitle("ForestSweeper");
     theStage.setResizable(false);
+
+    Board theBoard = new Board();
+
     GameView theGameView = new GameView(theStage);
-    GameLogic theGame = new GameLogic(theGameView);
+    GameLogic theGame = new GameLogic(theGameView, theBoard);
     theGame.beginGame();
     }
-    //??
+
 }
