@@ -44,4 +44,21 @@ public class Board {
  public Square getSquare(int row, int column){
      return myGameBoard[row][column];
  }
+
+ public int countNearbyMines(int row, int column){
+     int mineCounting = 0;
+     for (int i = row -1; i <= row +1; i++)
+         for(int j = column -1; j <= column +1; j++){
+
+             if(i >= 0 && i < 10 && j >= 0 && j < 10){
+                 if(myGameBoard[i][j].isMineButton()){
+        mineCounting++;
+                 }
+             }
+         }
+     return mineCounting;
+ }
+
+
+
 }
