@@ -22,7 +22,7 @@ public class GameView {
     }
 
     //Metoder
-    public void forTheBox() {
+    public void forTheBox(GameLogic theGame) {
 
 //boxen
 
@@ -37,7 +37,7 @@ public class GameView {
         theBox.setAlignment(Pos.CENTER);
         theBox.setSpacing(10);
 
-//frsgsr
+
         // Gridpanen
 
         GridPane myGridPane = new GridPane();
@@ -77,6 +77,11 @@ public class GameView {
 
                 );
 
+                final int row = gridRow;
+                final int column = gridColumn;
+                gridButton.setOnAction(event -> {
+                    theGame.openSquare(row, column);
+                });
                 myGridPane.add(gridButton, gridColumn, gridRow);
 
             }
