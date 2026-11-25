@@ -31,24 +31,34 @@ public GameLogic(GameView myGameView, Board theBoard){
             System.out.println("Trygg och säker mossa!");
 
             System.out.println("Snäll square öppnad: " + mySquare.isOpenButton());
+
+            int nearbyMines = theBoard.countNearbyMines(row, column);
+            System.out.println("Läskiga minor nära: " + nearbyMines + "st.");
         }
         }
 
-    public void reaveal(Square square){
-        if( square.isRevealed() || square.isFlagged()){
+    public void reveal(int row, int column){
+    Square squareAgain = theBoard.getSquare(row, column);
+        if( squareAgain.isOpenButton() || squareAgain.isFlagButton()){
             return;
         }
-        square.setRevealed(true);
-        if (square.getNearbyMines() == 0) {
-            List<Square adjacent =
-                    getAdjacentSquares(square.getRow(), square.getColumn());
+        if (squareAgain.isMineButton()){
+            return;
+        }
+        squareAgain.setOpenButton(true);
 
-            for (Square adjacent : adjacentSquares){
-                reveal(adjacent);
+        int nearbyMines = theBoard.countNearbyMines(row, column);
+        if (nearbyMines == 0) {
+          //  List<Square> adjacentSquares =
+         //           getAdjacentSquares(row, column);
+
+          //  for (Square adjacent : adjacentSquares){
+                //reveal(adjacent);
             }
 
 
     }
         }
+
     }
 
