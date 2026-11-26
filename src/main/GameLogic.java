@@ -1,6 +1,7 @@
 package main;
 
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class GameLogic {
@@ -31,25 +32,17 @@ public GameLogic(GameView myGameView, Board theBoard){
 
 
     }
-    /*Square mySquare = theBoard.getSquare(row, column);
 
-        if (mySquare.isMineButton()) {
-            System.out.println("Nämen, usch och fy!");
-            System.out.println("Elak square öppnad: " + mySquare.isOpenButton());
-        }
-        else{
-            mySquare.setOpenButton(true);
-            System.out.println("Trygg och säker mossa!");
 
-            System.out.println("Snäll square öppnad: " + mySquare.isOpenButton());
 
-            int nearbyMines = theBoard.countNearbyMines(row, column);
-            System.out.println("Läskiga minor nära: " + nearbyMines + "st.");
-        }
-        } */
+    public void reveal (Square square){
+    reveal(square.getRow(), square.getColumn());
+}
 
-    public void reveal(int row, int column){
-
+    public void reveal(int row, int column) {
+        reveal(row, column, true);
+    }
+    public void reveal(int row, int column, boolean clickedSquare){
 
     if (!minePlaced) {
         theBoard.placeAllMines(row, column);
@@ -57,26 +50,70 @@ public GameLogic(GameView myGameView, Board theBoard){
     }
         Square squareAgain = theBoard.getSquare(row, column);
 
-        if( squareAgain.isOpenButton() || squareAgain.isFlagButton()){
+        if( squareAgain.isOpenButton() || squareAgain.isFlagButton()) {
             return;
         }
-        if (squareAgain.isMineButton()){
-            return;
+
+        if (squareAgain.isMineButton()) {
+
+            System.out.println("Snäll square öppnad: " + squareAgain.isOpenButton());
+
+            if(clickedSquare){
+                myGameView.showMine(row, column);
+            }
+            else{
+                toggleFlag(row, column, clickedSquare);
+            }
         }
-        squareAgain.setOpenButton(true);
+        else {
+            squareAgain.setOpenButton(true);
 
-        int nearbyMines = theBoard.countNearbyMines(row, column);
-        if (nearbyMines == 0) {
-          //  List<Square> adjacentSquares =
-         //           getAdjacentSquares(row, column);
+            System.out.println("Snäll square öppnad: " + squareAgain.isOpenButton());
 
-          //  for (Square adjacent : adjacentSquares){
-                //reveal(adjacent);
+            int nearbyMines = theBoard.countNearbyMines(row, column);
+            System.out.println("Läskiga minor nära: " + nearbyMines + "st.");
+
+            if (nearbyMines == 0) {
+                List<Square> adjacentSquares =
+                        getAdjacentSquares(row, column);
+
+
+                for (Square adjacent : adjacentSquares) {
+                    reveal(adjacent.getRow(), adjacent.getColumn(), false);
+                }
             }
 
 
-    }
         }
+            }
+            public List<Square> getAdjacentSquares( int row, int column){
+            List<Square> adjacentSquares = new ArrayList<>();
+
+            for (int i = row - 1; i <= row + 1; i++)
+                for (int j = column - 1; j <= column + 1; j++) {
+
+                    if (i >= 0 && i < 10 && j >= 0 && j < 10) {
+                        if (i != row || j != column) {
+                            adjacentSquares.add(theBoard.getSquare(i, j));
+                        }
+                    }
+                }
+            return adjacentSquares;
+        }
+
+public void toggleFlag(int row, int column, boolean clickedSquare){
+    Square square = theBoard.getSquare(row, column);
+
+    if(square.isMineButton() && ! clickedSquare){
+        square.setFlagButton(true);
+        myGameView.showFlag(row, column);
+    }
+
+
+
+}
+            }
+
 
 
 
