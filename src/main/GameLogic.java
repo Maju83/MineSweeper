@@ -7,10 +7,16 @@ public class GameLogic {
 
 private final GameView myGameView;
 private final Board theBoard;
+private boolean minePlaced = false;
+
+
+
+
 
 public GameLogic(GameView myGameView, Board theBoard){
     this.myGameView = myGameView;
     this.theBoard = theBoard;
+
 
     }
 
@@ -20,7 +26,12 @@ public GameLogic(GameView myGameView, Board theBoard){
     }
 
     public void openSquare(int row, int column){
-    Square mySquare = theBoard.getSquare(row, column);
+    reveal(row, column);
+
+
+
+    }
+    /*Square mySquare = theBoard.getSquare(row, column);
 
         if (mySquare.isMineButton()) {
             System.out.println("Nämen, usch och fy!");
@@ -35,10 +46,17 @@ public GameLogic(GameView myGameView, Board theBoard){
             int nearbyMines = theBoard.countNearbyMines(row, column);
             System.out.println("Läskiga minor nära: " + nearbyMines + "st.");
         }
-        }
+        } */
 
     public void reveal(int row, int column){
-    Square squareAgain = theBoard.getSquare(row, column);
+
+
+    if (!minePlaced) {
+        theBoard.placeAllMines(row, column);
+        minePlaced = true;
+    }
+        Square squareAgain = theBoard.getSquare(row, column);
+
         if( squareAgain.isOpenButton() || squareAgain.isFlagButton()){
             return;
         }
@@ -60,5 +78,5 @@ public GameLogic(GameView myGameView, Board theBoard){
     }
         }
 
-    }
+
 

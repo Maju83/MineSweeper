@@ -19,11 +19,11 @@ public class Board {
          }
 
      }
-     placeAllMines();
+
  }
 
 
- private void placeAllMines() {
+ public void placeAllMines(int noMineYetRow, int noMineYetColumn) {
      Random randomMinesPlace = new Random();
      int minePlace = 0;
 
@@ -31,8 +31,9 @@ public class Board {
          int row = randomMinesPlace.nextInt(10);
          int column = randomMinesPlace.nextInt(10);
 
-         if (!myGameBoard[row][column].isMineButton()) {
+         if ((row != noMineYetRow  || column != noMineYetColumn) && !myGameBoard[row][column].isMineButton()) {
              myGameBoard[row][column].setMineButton(true);
+
              minePlace++;
          }
 
