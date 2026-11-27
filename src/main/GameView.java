@@ -12,7 +12,7 @@ import javafx.stage.Stage;
 
 public class GameView {
 
-    //??
+
     //fält
     private final Stage theStage;
     private Button[][] theButtons = new Button[10][10];
@@ -25,20 +25,7 @@ public class GameView {
     //Metoder
     public void forTheBox(GameLogic theGame) {
 
-        public void showClickedSquare(int row, int column){
-            Image clickedMoss = new Image(getClass().getResourceAsStream("/pictures/klickadMossa.png"));
-
-            ImageView mossClicked= new ImageView((clickedMoss));
-            mossClicked.setFitHeight(88);
-            mossClicked.setFitWidth(88);
-
-            theButtons[row][column].setGraphic(mossClicked);
-        }
-
 //boxen
-
-        Image background = new Image(getClass().getResourceAsStream("/pictures/bakgrund1.jpg"));
-        ImageView backgroundPic = new ImageView(background);
 
 
         HBox theBox = new HBox();
@@ -48,27 +35,29 @@ public class GameView {
         theBox.setAlignment(Pos.CENTER);
         theBox.setSpacing(10);
 
+        Image logo = new Image(getClass().getResourceAsStream("/pictures/logga.png"));
+
+        ImageView logoPic = new ImageView(logo);
+        logoPic.setFitWidth(200);
+        logoPic.setFitHeight(200);
+        logoPic.setPreserveRatio(true);
+
 
         // Gridpanen
 
         GridPane myGridPane = new GridPane();
-         myGridPane.setHgap(0);
-         myGridPane.setVgap(0);
-         myGridPane.setAlignment(Pos.CENTER);
+        myGridPane.setHgap(0);
+        myGridPane.setVgap(0);
+        myGridPane.setAlignment(Pos.CENTER);
+
+        //myGridPane.setStyle("-fx-background-color: #123D25;");
+
+        Image uncklickedMoss = new Image(getClass().getResourceAsStream("/pictures/oklickadMossa.png"));
 
 
-         Image uncklickedMoss = new Image(getClass().getResourceAsStream("/pictures/oklickadMossa.png"));
 
 
-
-
-        Image mine = new Image(getClass().getResourceAsStream("/pictures/mina.jpg"));
-        Image flag = new Image(getClass().getResourceAsStream("/pictures/flagga.jpg"));
-
-        //ImageView minePic = new ImageView(mine);
-        //ImageView flagPic = new ImageView(flag);
-
-         //knapparna att klicka på i spelplanen
+        //knapparna att klicka på i spelplanen
         for (int gridRow = 0; gridRow < 10; gridRow++){
             for (int gridColumn = 0; gridColumn < 10; gridColumn++){
 
@@ -88,11 +77,11 @@ public class GameView {
 
                 gridButton.setStyle(
                         "-fx-background-color:  transparent;" +
-                                "-fx-backrgound-insets: 0;" +
-                        "-fx-border-color: #154D27;" +
-                        "-fx-border-width: 2px;"+
-                        "-fx-border-style: solid;"
-   );
+                                "-fx-background-insets: 0;" +
+                                "-fx-border-color: #154D27;" +
+                                "-fx-border-width: 2px;"+
+                                "-fx-border-style: solid;"
+                );
 
 
 
@@ -107,8 +96,68 @@ public class GameView {
         }
         theBox.getChildren().add(myGridPane);
 
+        logoPic.setTranslateX(-200);
+        logoPic.setTranslateY(-150);
+
         Scene theScene = new Scene(theBox, 1300, 900);
         theStage.setScene(theScene);
         theStage.show();
+    }
+        public void showClickedSquare(int row, int column){
+        Button button = theButtons[row][column];
+//?
+            button.setGraphic(null);
+            button.setText("");
+            button.setStyle(
+                    "-fx-background-color: transparent;"+
+                            "-fx-border-color: #154D27;" +
+                            "-fx-border-width: 2px;"
+            );
+        }
+
+        public void showTheFlag(int row, int column){
+            Image flag = new Image(getClass().getResourceAsStream("/pictures/flagga.jpg"));
+            ImageView flagShown= new ImageView((flag));
+            flagShown.setFitHeight(88);
+            flagShown.setFitWidth(88);
+
+            theButtons[row][column].setGraphic(flagShown);
+        }
+
+        public void showTheMine(int row, int column){
+            Image mine = new Image(getClass().getResourceAsStream("/pictures/mina.jpg"));
+            ImageView mineShown= new ImageView((mine));
+            mineShown.setFitHeight(88);
+            mineShown.setFitWidth(88);
+
+            theButtons[row][column].setGraphic(mineShown);
+
+    }
+
+    public void closeMinesNumber(int row, int column, int number){
+
+        Button button = theButtons[row][column];
+
+        button.setGraphic(null);
+
+
+
+        button.setText(String.valueOf(number));
+
+        button.setPadding(javafx.geometry.Insets.EMPTY);
+        button.setMinSize(88, 88);
+        button.setMaxSize(88, 88);
+        button.setPrefSize(88, 88);
+
+
+        button.setStyle(
+                       "-fx-font-size: 50px;" +
+                        "-fx-font-weight: bold;"+
+                            "-fx-background-color: transparent;" +
+                               "-fx-text-fill: black;" +
+                               "-fx-border-color: #154D27;"+
+                               "-fx-border-width: 2px;"
+
+        );
     }
 }
