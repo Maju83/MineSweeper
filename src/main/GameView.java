@@ -4,6 +4,7 @@ import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
@@ -31,9 +32,6 @@ public class GameView {
     //Metoder
     public void forTheBox(GameLogic theGame) {
 
-//boxen
-
-
         HBox theBox = new HBox();
         theBox.setStyle("-fx-background-image: url('/pictures/bakgrund1.jpg');" +
                 "-fx-background-size: cover;" +
@@ -42,7 +40,14 @@ public class GameView {
         theBox.setSpacing(10);
 
 
-        mineCounterLabel = new Label("Minor kvar: 12");
+        mineCounterLabel = new Label("Minor kvar: " + Board.MINES_IN_GAME);
+
+        Button startNewGameButton = new Button("Börja om");
+        startNewGameButton.setOnAction(event ->{
+            theGame.startNewGame();
+        });
+
+
         mineCounterLabel.setStyle(
                 "-fx-font-size:20px;" +
                         "-fx-font-weight: bold;" +
@@ -119,11 +124,16 @@ public class GameView {
             }
         }
 
+        HBox upperBanner = new HBox(20);
+        upperBanner.setAlignment(Pos.CENTER);
+        upperBanner.getChildren().addAll(mineCounterLabel, startNewGameButton);
 
         VBox gameBox = new VBox(10);
         gameBox.setAlignment(Pos.CENTER);
 
-        gameBox.getChildren().addAll(mineCounterLabel, myGridPane);
+        gameBox.getChildren().addAll(upperBanner, myGridPane);
+
+
         theBox.getChildren().add(gameBox);
 
         //logoPic.setTranslateX(-200);
@@ -209,8 +219,8 @@ public class GameView {
         mineCounterLabel.setText("Minor kvar: " + minesLeft);
     }
 
-    public void whenGameOver(){
-        Image gameOverPic = new Image("/pictures/gameover.gif");
+    public void whenGameOver(GameLogic theGame) {
+        Image gameOverPic = new Image(getClass().getResourceAsStream("/pictures/gameover.gif"));
 
         ImageView gameOverPicView = new ImageView(gameOverPic);
 
@@ -225,11 +235,80 @@ public class GameView {
         gameOverAlert.setGraphic(gameOverPicView);
 
         gameOverAlert.showAndWait();
-
-
-
-
-
+        questionNewGame(theGame);
     }
 
-}
+public void whenSuccess(GameLogic theGame){
+            Image successPic = new Image(getClass().getResourceAsStream("/pictures/vinst.gif"));
+
+            ImageView successPicView = new ImageView(successPic);
+
+            successPicView.setFitWidth(250);
+            successPicView.setFitHeight(250);
+            successPicView.setPreserveRatio(true);
+
+
+            Alert successAlert = new Alert(Alert.AlertType.INFORMATION);
+            successAlert.setTitle("Vinst!");
+            successAlert.setHeaderText("Svamplycka!");
+            successAlert.setContentText("Det blir kantarelltoast till middag.");
+            successAlert.setGraphic(successPicView);
+
+            successAlert.showAndWait();
+            questionNewGame(theGame);
+
+        }
+        public void startNewBoard() {
+            Image unClickedMoss = new Image(getClass().getResourceAsStream("/pictures/oklickadMossa.png"));
+
+            for (int row = 0; row < 10; row++) {
+                for (int column = 0; column < 10; column++) {
+
+                    Button button = theButtons[row][column];
+
+
+                    ImageView mossUnCklicked = new ImageView(unClickedMoss);
+                    mossUnCklicked.setFitHeight(88);
+                    mossUnCklicked.setFitWidth(88);
+
+                    button.setGraphic(mossUnCklicked);
+
+                    button.setText("");
+
+
+                    button.setStyle(
+                            "-fx-background-color:  transparent;" +
+                                    "-fx-background-insets: 0;" +
+                                    "-fx-border-color: #154D27;" +
+                                    "-fx-border-width: 2px;" +
+                                    "-fx-border-style: solid;");
+
+                    button.setPadding(javafx.geometry.Insets.EMPTY);
+
+                }
+
+            }
+            mineCounterLabel.setText("Minor kvar: " + Board.MINES_IN_GAME);
+        }
+
+        private void questionNewGame(GameLogic theGame) {
+
+            ButtonType yes = new ButtonType("Japp");
+            ButtonType no = new ButtonType("Näpp");
+
+            Alert makeNewGameAlert = new Alert(Alert.AlertType.CONFIRMATION);
+            makeNewGameAlert.setTitle("Hmmm...");
+            makeNewGameAlert.setHeaderText("Men nudå?");
+            makeNewGameAlert.setContentText("Ska vi gå på en ny svampjakt?");
+
+            makeNewGameAlert.getButtonTypes().setAll(yes, no);
+
+
+            ButtonType answerNewGame = makeNewGameAlert.showAndWait().orElse(no);
+
+            if (answerNewGame == yes) {
+                theGame.startNewGame();
+            }
+        }
+        }
+

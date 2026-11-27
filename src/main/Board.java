@@ -8,7 +8,7 @@ public class Board {
     private Square[][] myGameBoard;
 
 
-    private static final int MINES_IN_GAME = 12;
+    public static final int MINES_IN_GAME = 8;
 
     public Board() {
         myGameBoard = new Square[10][10];
@@ -68,6 +68,14 @@ public class Board {
 
 
         return mineCounting;
+
+    }
+    public void restartBoard(){
+        for (int row = 0; row < 10; row++){
+            for (int column = 0; column < 10; column++){
+                myGameBoard[row][column] = new Square(row, column);
+            }
+        }
 
     }
 
