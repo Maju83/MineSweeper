@@ -2,11 +2,15 @@ package main;
 
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.input.MouseButton;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
 
@@ -16,6 +20,8 @@ public class GameView {
     //fält
     private final Stage theStage;
     private Button[][] theButtons = new Button[10][10];
+    private Label mineCounterLabel;
+
 
     // konstruktor
     public GameView(Stage theStage) {
@@ -35,13 +41,23 @@ public class GameView {
         theBox.setAlignment(Pos.CENTER);
         theBox.setSpacing(10);
 
-        Image logo = new Image(getClass().getResourceAsStream("/pictures/logga.png"));
+
+        mineCounterLabel = new Label("Minor kvar: 12");
+        mineCounterLabel.setStyle(
+                "-fx-font-size:20px;" +
+                        "-fx-font-weight: bold;" +
+                        "-fx-text-fill: black;"
+
+
+        );
+
+        /*Image logo = new Image(getClass().getResourceAsStream("/pictures/logga.png"));
 
         ImageView logoPic = new ImageView(logo);
         logoPic.setFitWidth(200);
         logoPic.setFitHeight(200);
         logoPic.setPreserveRatio(true);
-
+*/
 
         // Gridpanen
 
@@ -90,14 +106,28 @@ public class GameView {
                 gridButton.setOnAction(event -> {
                     theGame.openSquare(row, column);
                 });
+
+                gridButton.setOnMouseClicked(event -> {
+                    if (event.getButton() == MouseButton.SECONDARY) {
+                        theGame.toggleFlag(row, column);
+                        event.consume();
+                    }
+                });
+
                 myGridPane.add(gridButton, gridColumn, gridRow);
 
             }
         }
-        theBox.getChildren().add(myGridPane);
 
-        logoPic.setTranslateX(-200);
-        logoPic.setTranslateY(-150);
+
+        VBox gameBox = new VBox(10);
+        gameBox.setAlignment(Pos.CENTER);
+
+        gameBox.getChildren().addAll(mineCounterLabel, myGridPane);
+        theBox.getChildren().add(gameBox);
+
+        //logoPic.setTranslateX(-200);
+        //logoPic.setTranslateY(-150);
 
         Scene theScene = new Scene(theBox, 1300, 900);
         theStage.setScene(theScene);
@@ -134,6 +164,19 @@ public class GameView {
 
     }
 
+        public void removeTheFlag(int row, int column){
+            Image unClickedMoss = new Image(getClass().getResourceAsStream("/pictures/oklickadMossa.png"));
+
+            ImageView mossUnCklicked = new ImageView(unClickedMoss);
+            mossUnCklicked.setFitHeight(88);
+            mossUnCklicked.setFitWidth(88);
+
+            theButtons[row][column].setGraphic(mossUnCklicked);
+
+        }
+
+
+
     public void closeMinesNumber(int row, int column, int number){
 
         Button button = theButtons[row][column];
@@ -145,6 +188,7 @@ public class GameView {
         button.setText(String.valueOf(number));
 
         button.setPadding(javafx.geometry.Insets.EMPTY);
+
         button.setMinSize(88, 88);
         button.setMaxSize(88, 88);
         button.setPrefSize(88, 88);
@@ -160,4 +204,32 @@ public class GameView {
 
         );
     }
+
+    public void mineCounterCounting(int minesLeft){
+        mineCounterLabel.setText("Minor kvar: " + minesLeft);
+    }
+
+    public void whenGameOver(){
+        Image gameOverPic = new Image("/pictures/gameover.gif");
+
+        ImageView gameOverPicView = new ImageView(gameOverPic);
+
+        gameOverPicView.setFitWidth(250);
+        gameOverPicView.setFitHeight(250);
+        gameOverPicView.setPreserveRatio(true);
+
+        Alert gameOverAlert = new Alert(Alert.AlertType.INFORMATION);
+        gameOverAlert.setTitle("Slut på spelet!");
+        gameOverAlert.setHeaderText("Ånej!");
+        gameOverAlert.setContentText("Det gick åt skogen!");
+        gameOverAlert.setGraphic(gameOverPicView);
+
+        gameOverAlert.showAndWait();
+
+
+
+
+
+    }
+
 }

@@ -9,8 +9,8 @@ public class GameLogic {
 private final GameView myGameView;
 private final Board theBoard;
 private boolean minePlaced = false;
-
-
+private int minesLeft = 12;
+private boolean gameOver = false;
 
 
 
@@ -44,16 +44,21 @@ public GameLogic(GameView myGameView, Board theBoard){
     }
     public void reveal(int row, int column, boolean clickedSquare){
 
-    if (!minePlaced) {
-        theBoard.placeAllMines(row, column);
-        minePlaced = true;
-        System.out.println("Alla minor placerade!");
-
+    if (gameOver){
+        return;
     }
+
         Square squareAgain = theBoard.getSquare(row, column);
 
         if( squareAgain.isOpenButton() || squareAgain.isFlagButton()) {
             return;
+        }
+
+        if (!minePlaced) {
+            theBoard.placeAllMines(row, column);
+            minePlaced = true;
+            System.out.println("Alla minor placerade!");
+
         }
 
         if (squareAgain.isMineButton()) {
@@ -61,10 +66,12 @@ public GameLogic(GameView myGameView, Board theBoard){
             System.out.println("Snäll square öppnad: " + squareAgain.isOpenButton());
 
             if(clickedSquare){
+                gameOver = true;
                 myGameView.showTheMine(row, column);
+                myGameView.whenGameOver();
             }
             else{
-                toggleFlag(row, column, clickedSquare);
+                return;
             }
         }
         else {
@@ -82,15 +89,7 @@ public GameLogic(GameView myGameView, Board theBoard){
             System.out.println("Läskiga minor nära: " + nearbyMines + "st.");
             System.out.println("Klickade på rad: " + row + " column: " + column);
 
-            if (!clickedSquare && nearbyMines >0) {
-                List<Square> adjacentSquares =
-                        getAdjacentSquares(row, column);
-                for (Square adjacent : adjacentSquares) {
-                    if (adjacent.isMineButton()) {
-                        toggleFlag(adjacent.getRow(), adjacent.getColumn(), false);
-                    }
-                }
-            }
+
             if (nearbyMines == 0) {
                 List<Square> adjacentSquares =
                         getAdjacentSquares(row, column);
@@ -119,18 +118,35 @@ public GameLogic(GameView myGameView, Board theBoard){
             return adjacentSquares;
         }
 
-public void toggleFlag(int row, int column, boolean clickedSquare){
+public void toggleFlag(int row, int column) {
+    if(gameOver){
+        return;
+    }
+
     Square square = theBoard.getSquare(row, column);
 
-    if(square.isMineButton() && ! clickedSquare){
+    if (square.isOpenButton()) {
+        return;
+    }
+    if (square.isFlagButton()) {
+        square.setFlagButton(false);
+        minesLeft++;
+        myGameView.removeTheFlag(row, column);
+    } else {
+
+        if(minesLeft == 0){
+            return;
+        }
+
         square.setFlagButton(true);
+        minesLeft--;
         myGameView.showTheFlag(row, column);
     }
 
-
-
+    myGameView.mineCounterCounting(minesLeft);
 }
-            }
+
+
 
 
 
