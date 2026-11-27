@@ -47,6 +47,8 @@ public GameLogic(GameView myGameView, Board theBoard){
     if (!minePlaced) {
         theBoard.placeAllMines(row, column);
         minePlaced = true;
+        System.out.println("Alla minor placerade!");
+
     }
         Square squareAgain = theBoard.getSquare(row, column);
 
@@ -59,7 +61,7 @@ public GameLogic(GameView myGameView, Board theBoard){
             System.out.println("Snäll square öppnad: " + squareAgain.isOpenButton());
 
             if(clickedSquare){
-                myGameView.showMine(row, column);
+                myGameView.showTheMine(row, column);
             }
             else{
                 toggleFlag(row, column, clickedSquare);
@@ -67,12 +69,28 @@ public GameLogic(GameView myGameView, Board theBoard){
         }
         else {
             squareAgain.setOpenButton(true);
+            myGameView.showClickedSquare(row, column);
 
             System.out.println("Snäll square öppnad: " + squareAgain.isOpenButton());
 
             int nearbyMines = theBoard.countNearbyMines(row, column);
-            System.out.println("Läskiga minor nära: " + nearbyMines + "st.");
 
+            if (nearbyMines>0){
+                myGameView.closeMinesNumber(row, column, nearbyMines);
+            }
+
+            System.out.println("Läskiga minor nära: " + nearbyMines + "st.");
+            System.out.println("Klickade på rad: " + row + " column: " + column);
+
+            if (!clickedSquare && nearbyMines >0) {
+                List<Square> adjacentSquares =
+                        getAdjacentSquares(row, column);
+                for (Square adjacent : adjacentSquares) {
+                    if (adjacent.isMineButton()) {
+                        toggleFlag(adjacent.getRow(), adjacent.getColumn(), false);
+                    }
+                }
+            }
             if (nearbyMines == 0) {
                 List<Square> adjacentSquares =
                         getAdjacentSquares(row, column);
@@ -106,7 +124,7 @@ public void toggleFlag(int row, int column, boolean clickedSquare){
 
     if(square.isMineButton() && ! clickedSquare){
         square.setFlagButton(true);
-        myGameView.showFlag(row, column);
+        myGameView.showTheFlag(row, column);
     }
 
 
