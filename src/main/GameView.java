@@ -6,12 +6,14 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.Label;
+import javafx.scene.effect.DropShadow;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseButton;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
+import javafx.scene.paint.Color;
 import javafx.stage.Stage;
 
 
@@ -20,9 +22,9 @@ public class GameView {
 
     //fält
     private final Stage theStage;
-    private Button[][] theButtons = new Button[10][10];
+    private final Button[][] theButtons = new Button[10][10];
     private Label mineCounterLabel;
-
+    private static final int SQUARE_SIZE = 84;
 
     // konstruktor
     public GameView(Stage theStage) {
@@ -42,27 +44,42 @@ public class GameView {
 
         mineCounterLabel = new Label("Minor kvar: " + Board.MINES_IN_GAME);
 
+        DropShadow textOutline = new DropShadow();
+        textOutline.setColor(Color.WHEAT);
+        textOutline.setRadius(2);
+        textOutline.setSpread(0.8);
+        mineCounterLabel.setEffect(textOutline);
+
         Button startNewGameButton = new Button("Börja om");
+
+        startNewGameButton.setStyle(
+                "-fx-background-color: #244B32;"+
+                "-fx-text-fill: wheat;" +
+                        "-fx-font-size: 18px;"+
+                        "-fx-font-weight: bold;"+
+                        "-fx-background-radius:12px;"+
+                        "-fx-border-color: wheat;"+
+                        "-fx-padding: 3px 10px;"+
+                        "-fx-border-width: 3px;"
+
+
+        );
+
+
         startNewGameButton.setOnAction(event ->{
             theGame.startNewGame();
         });
 
 
         mineCounterLabel.setStyle(
-                "-fx-font-size:20px;" +
+                "-fx-font-size:25px;" +
                         "-fx-font-weight: bold;" +
                         "-fx-text-fill: black;"
 
 
         );
 
-        /*Image logo = new Image(getClass().getResourceAsStream("/pictures/logga.png"));
 
-        ImageView logoPic = new ImageView(logo);
-        logoPic.setFitWidth(200);
-        logoPic.setFitHeight(200);
-        logoPic.setPreserveRatio(true);
-*/
 
         // Gridpanen
 
@@ -71,7 +88,14 @@ public class GameView {
         myGridPane.setVgap(0);
         myGridPane.setAlignment(Pos.CENTER);
 
-        //myGridPane.setStyle("-fx-background-color: #123D25;");
+        myGridPane.setStyle(
+
+                "-fx-background-color: rgba(20, 61, 37, 0.45);"+
+                "-fx-border-color: wheat;"+
+                        "-fx-border-width: 3px;"
+        );
+
+
 
         Image uncklickedMoss = new Image(getClass().getResourceAsStream("/pictures/oklickadMossa.png"));
 
@@ -89,17 +113,17 @@ public class GameView {
 
                 gridButton.setGraphic(mossUnclicked);
 
-                mossUnclicked.setFitHeight(88);
-                mossUnclicked.setFitWidth(88);
+                mossUnclicked.setFitHeight(SQUARE_SIZE);
+                mossUnclicked.setFitWidth(SQUARE_SIZE);
 
-                gridButton.setPrefSize(88,88);
-                gridButton.setMaxSize(88,88);
-                gridButton.setMinSize(88,88);
+                gridButton.setPrefSize(SQUARE_SIZE, SQUARE_SIZE);
+                gridButton.setMaxSize(SQUARE_SIZE, SQUARE_SIZE);
+                gridButton.setMinSize(SQUARE_SIZE, SQUARE_SIZE);
 
                 gridButton.setStyle(
                         "-fx-background-color:  transparent;" +
                                 "-fx-background-insets: 0;" +
-                                "-fx-border-color: #154D27;" +
+                                "-fx-border-color: wheat;" +
                                 "-fx-border-width: 2px;"+
                                 "-fx-border-style: solid;"
                 );
@@ -150,7 +174,7 @@ public class GameView {
             button.setText("");
             button.setStyle(
                     "-fx-background-color: transparent;"+
-                            "-fx-border-color: #154D27;" +
+                            "-fx-border-color: wheat;" +
                             "-fx-border-width: 2px;"
             );
         }
@@ -158,8 +182,8 @@ public class GameView {
         public void showTheFlag(int row, int column){
             Image flag = new Image(getClass().getResourceAsStream("/pictures/flagga.jpg"));
             ImageView flagShown= new ImageView((flag));
-            flagShown.setFitHeight(88);
-            flagShown.setFitWidth(88);
+            flagShown.setFitHeight(SQUARE_SIZE);
+            flagShown.setFitWidth(SQUARE_SIZE);
 
             theButtons[row][column].setGraphic(flagShown);
         }
@@ -167,8 +191,8 @@ public class GameView {
         public void showTheMine(int row, int column){
             Image mine = new Image(getClass().getResourceAsStream("/pictures/mina.jpg"));
             ImageView mineShown= new ImageView((mine));
-            mineShown.setFitHeight(88);
-            mineShown.setFitWidth(88);
+            mineShown.setFitHeight(SQUARE_SIZE);
+            mineShown.setFitWidth(SQUARE_SIZE);
 
             theButtons[row][column].setGraphic(mineShown);
 
@@ -178,8 +202,8 @@ public class GameView {
             Image unClickedMoss = new Image(getClass().getResourceAsStream("/pictures/oklickadMossa.png"));
 
             ImageView mossUnCklicked = new ImageView(unClickedMoss);
-            mossUnCklicked.setFitHeight(88);
-            mossUnCklicked.setFitWidth(88);
+            mossUnCklicked.setFitHeight(SQUARE_SIZE);
+            mossUnCklicked.setFitWidth(SQUARE_SIZE);
 
             theButtons[row][column].setGraphic(mossUnCklicked);
 
@@ -197,11 +221,16 @@ public class GameView {
 
         button.setText(String.valueOf(number));
 
-        button.setPadding(javafx.geometry.Insets.EMPTY);
 
-        button.setMinSize(88, 88);
-        button.setMaxSize(88, 88);
-        button.setPrefSize(88, 88);
+        DropShadow whiteOutline = new DropShadow();
+        whiteOutline.setColor(Color.WHEAT);
+        whiteOutline.setRadius(2);
+        whiteOutline.setSpread(0.8);
+
+        button.setEffect(whiteOutline);
+
+
+        button.setPadding(javafx.geometry.Insets.EMPTY);
 
 
         button.setStyle(
@@ -209,7 +238,7 @@ public class GameView {
                         "-fx-font-weight: bold;"+
                             "-fx-background-color: transparent;" +
                                "-fx-text-fill: black;" +
-                               "-fx-border-color: #154D27;"+
+                               "-fx-border-color: wheat;"+
                                "-fx-border-width: 2px;"
 
         );
@@ -217,6 +246,8 @@ public class GameView {
 
     public void mineCounterCounting(int minesLeft){
         mineCounterLabel.setText("Minor kvar: " + minesLeft);
+
+
     }
 
     public void whenGameOver(GameLogic theGame) {
@@ -268,18 +299,19 @@ public void whenSuccess(GameLogic theGame){
 
 
                     ImageView mossUnCklicked = new ImageView(unClickedMoss);
-                    mossUnCklicked.setFitHeight(88);
-                    mossUnCklicked.setFitWidth(88);
+                    mossUnCklicked.setFitHeight(SQUARE_SIZE);
+                    mossUnCklicked.setFitWidth(SQUARE_SIZE);
 
                     button.setGraphic(mossUnCklicked);
 
                     button.setText("");
+                    button.setEffect(null);
 
 
                     button.setStyle(
                             "-fx-background-color:  transparent;" +
                                     "-fx-background-insets: 0;" +
-                                    "-fx-border-color: #154D27;" +
+                                    "-fx-border-color: wheat;" +
                                     "-fx-border-width: 2px;" +
                                     "-fx-border-style: solid;");
 
@@ -297,6 +329,8 @@ public void whenSuccess(GameLogic theGame){
             ButtonType no = new ButtonType("Näpp");
 
             Alert makeNewGameAlert = new Alert(Alert.AlertType.CONFIRMATION);
+
+
             makeNewGameAlert.setTitle("Hmmm...");
             makeNewGameAlert.setHeaderText("Men nudå?");
             makeNewGameAlert.setContentText("Ska vi gå på en ny svampjakt?");
