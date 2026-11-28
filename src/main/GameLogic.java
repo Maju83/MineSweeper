@@ -32,9 +32,7 @@ public class GameLogic {
     }
 
 
-    public void reveal(Square square) {
-        reveal(square.getRow(), square.getColumn());
-    }
+
 
     public void reveal(int row, int column) {
         reveal(row, column, true);
@@ -55,13 +53,13 @@ public class GameLogic {
         if (!minePlaced) {
             theBoard.placeAllMines(row, column);
             minePlaced = true;
-            System.out.println("Alla minor placerade!");
+
 
         }
 
         if (squareAgain.isMineButton()) {
 
-            System.out.println("Snäll square öppnad: " + squareAgain.isOpenButton());
+
 
             if (clickedSquare) {
                 gameOver = true;
@@ -75,7 +73,6 @@ public class GameLogic {
             squareAgain.setOpenButton(true);
             myGameView.showClickedSquare(row, column);
 
-            System.out.println("Snäll square öppnad: " + squareAgain.isOpenButton());
 
             int nearbyMines = theBoard.countNearbyMines(row, column);
 
@@ -83,8 +80,7 @@ public class GameLogic {
                 myGameView.closeMinesNumber(row, column, nearbyMines);
             }
 
-            System.out.println("Läskiga minor nära: " + nearbyMines + "st.");
-            System.out.println("Klickade på rad: " + row + " column: " + column);
+
 
 
             if (nearbyMines == 0) {

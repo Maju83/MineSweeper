@@ -4,19 +4,13 @@ package main;
 //En ruta på spelplanen
 public class Square {
 
-    private int row;
-    private int column;
+    private final int row;
+    private final int column;
     private boolean openButton;
     private boolean mineButton;
     private boolean flagButton;
 
-    public Square(int row, int column, boolean openButton, boolean flagButton, boolean mineButton) {
-        this.row = row;
-        this.column = column;
-        this.openButton = openButton;
-        this.flagButton = flagButton;
-        this.mineButton = mineButton;
-    }
+
     public Square(int row, int column) {
         this.row = row;
         this.column = column;
