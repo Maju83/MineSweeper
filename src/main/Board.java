@@ -27,7 +27,7 @@ public class Board {
         Random randomMinesPlace = new Random();
         int minePlace = 0;
 
-        for (int i = 0; minePlace < MINES_IN_GAME; i++) {
+        while (minePlace < MINES_IN_GAME) {
             int row = randomMinesPlace.nextInt(10);
             int column = randomMinesPlace.nextInt(10);
 

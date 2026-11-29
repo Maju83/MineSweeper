@@ -38,7 +38,7 @@ public class GameLogic {
         reveal(row, column, true);
     }
 
-    public void reveal(int row, int column, boolean clickedSquare) {
+    private void reveal(int row, int column, boolean clickedSquare) {
 
         if (gameOver) {
             return;
@@ -97,10 +97,10 @@ public class GameLogic {
         }
     }
 
-    public List<Square> getAdjacentSquares(int row, int column) {
+    private List<Square> getAdjacentSquares(int row, int column) {
         List<Square> adjacentSquares = new ArrayList<>();
 
-        for (int i = row - 1; i <= row + 1; i++)
+        for (int i = row - 1; i <= row + 1; i++){
             for (int j = column - 1; j <= column + 1; j++) {
 
                 if (i >= 0 && i < 10 && j >= 0 && j < 10) {
@@ -108,6 +108,7 @@ public class GameLogic {
                         adjacentSquares.add(theBoard.getSquare(i, j));
                     }
                 }
+            }
             }
         return adjacentSquares;
     }
@@ -141,7 +142,7 @@ public class GameLogic {
     }
 
 
-    public void success() {
+    private void success() {
 
         if (gameOver) {
             return;
