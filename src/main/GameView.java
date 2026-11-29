@@ -160,8 +160,6 @@ public class GameView {
 
         theBox.getChildren().add(gameBox);
 
-        //logoPic.setTranslateX(-200);
-        //logoPic.setTranslateY(-150);
 
         Scene theScene = new Scene(theBox, 1300, 900);
         theStage.setScene(theScene);
@@ -169,7 +167,7 @@ public class GameView {
     }
         public void showClickedSquare(int row, int column){
         Button button = theButtons[row][column];
-//?
+
             button.setGraphic(null);
             button.setText("");
             button.setStyle(

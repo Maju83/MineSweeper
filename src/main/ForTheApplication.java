@@ -5,7 +5,7 @@ import javafx.stage.Stage;
 
 public class ForTheApplication extends Application {
 
-//hhd
+
 
     @Override
     public void start(Stage theStage) {
